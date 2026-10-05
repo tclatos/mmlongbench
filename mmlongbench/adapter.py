@@ -25,7 +25,9 @@ from loguru import logger
 HF_DATASET_ID = "yubo2333/MMLongBench-Doc"
 # Authoritative mirror of the document PDFs (the Hub copy of some documents
 # serves bytes that do not match the repo's recorded LFS OIDs).
-GITHUB_DOCUMENTS_URL = "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/documents"
+GITHUB_DOCUMENTS_URL = (
+    "https://raw.githubusercontent.com/mayubo2333/MMLongBench-Doc/main/data/documents"
+)
 
 MMLONGBENCH_DOC_JUDGE_RUBRIC = """\
 You are a strict-but-fair grader for MMLongBench-Doc, a benchmark evaluating multi-modal comprehension of very long documents (PDF reports, financial disclosures, academic papers, administrative guidelines, and technical publications).
@@ -257,7 +259,9 @@ class MMLongBenchAdapter(BaseBenchmarkAdapter):
             part_path.replace(sub_target)
             return sub_target
         except Exception as exc:
-            logger.warning("Could not download PDF from GitHub for {}: {}", norm_name, exc)
+            logger.warning(
+                "Could not download PDF from GitHub for {}: {}", norm_name, exc
+            )
 
         raise FileNotFoundError(
             f"Document {norm_name} could not be fetched from {HF_DATASET_ID}."

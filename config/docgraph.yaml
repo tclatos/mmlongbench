@@ -1,7 +1,7 @@
 # Document Graph building profile for MMLongBench-Doc (Multimodal long documents)
-default_profile: default
+docgraph:
+  _model: genai_graph.bench.config.DocGraphProfileConfig
 
-docgraph_profiles:
   default:
     description: "Multimodal Document Graph with Mistral OCR, HTML tables, and Gemini VLM image descriptions"
     markdownize_profile: best
